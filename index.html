@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOTA AGENCIA — Marketing & Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --cream: #F2EDE4;
+    --blue: #1A3FE5;
+    --blue-dark: #122BB0;
+    --white: #ffffff;
+    --gray: #888;
+  }
+
+  /* CURSOR */
+  * { cursor: none !important; }
+  #cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--blue);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, background 0.2s ease, width 0.2s ease, height 0.2s ease;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    opacity: 0.7;
+  }
+  #cursor.hover { width: 22px; height: 22px; background: var(--cream); }
+  #cursor-ring.hover { width: 64px; height: 64px; border-color: var(--cream); opacity: 0.4; }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px;
+    mix-blend-mode: normal;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 40%, rgba(26,63,229,0.12) 0%, transparent 70%),
+      var(--black);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 1000px; }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; width: 40px; height: 1px; background: var(--blue);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 12vw, 180px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px var(--cream);
+    color: transparent;
+  }
+  .hero-subtitle {
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.6;
+    margin-bottom: 48px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 36px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn:hover { background: var(--blue-dark); transform: translateX(4px); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(242,237,228,0.3);
+    color: var(--cream);
+  }
+  .btn-outline:hover { background: rgba(242,237,228,0.06); transform: translateX(4px); }
+
+  .hero-corner {
+    position: absolute; top: 140px; right: 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    opacity: 0.7;
+  }
+  .tri { width: 44px; height: 44px; }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 60px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--blue); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: rgba(255,255,255,0.08); margin: 0 60px; }
+
+  /* SOBRE NOSOTROS */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start;
+  }
+  .about-pillars { display: flex; flex-direction: column; gap: 0; }
+  .pillar {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 28px 0;
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .pillar:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px; color: var(--blue); opacity: 0.6;
+    min-width: 28px;
+    padding-top: 3px;
+  }
+  .pillar-text { font-size: 14px; line-height: 1.65; opacity: 0.7; }
+
+  /* HABILIDADES */
+  .skills-section { background: var(--black); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .skill-item {
+    padding: 48px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-item:hover { background: rgba(26,63,229,0.07); }
+  .skill-item::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--blue);
+    transition: height 0.3s;
+  }
+  .skill-item:hover::before { height: 100%; }
+  .skill-icon { font-size: 28px; margin-bottom: 20px; opacity: 0.8; }
+  .skill-name {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500; line-height: 1.4;
+  }
+
+  /* PROYECTOS */
+  .projects-section {}
+  .project-card {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .project-card:hover { border-color: rgba(26,63,229,0.5); }
+  .project-info {
+    padding: 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; color: var(--blue); margin-bottom: 16px;
+  }
+  .project-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .project-category {
+    font-size: 11px; opacity: 0.4; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .project-desc { font-size: 14px; line-height: 1.7; opacity: 0.6; margin-bottom: 40px; }
+  .project-functions { list-style: none; }
+  .project-functions li {
+    font-size: 12px; opacity: 0.5; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .project-functions li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); flex-shrink: 0;
+  }
+  .project-visual {
+    background: #111;
+    min-height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.85);
+    transition: transform 0.5s ease, filter 0.3s;
+  }
+  .project-card:hover .project-visual img { transform: scale(1.03); filter: brightness(1); }
+  .project-visual-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px; color: rgba(255,255,255,0.04);
+  }
+
+  /* MOCK screenshots */
+  .mock-screen {
+    background: #0d0d0d;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 90%; max-width: 320px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .mock-bar {
+    background: #1a1a1a;
+    height: 36px; display: flex; align-items: center; padding: 0 14px; gap: 7px;
+  }
+  .mock-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .mock-content { padding: 20px; }
+
+  /* PUBLICIDAD */
+  .adv-section {}
+  .process-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+    margin-top: 60px;
+  }
+  .step {
+    padding: 40px 32px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .step:hover { background: rgba(26,63,229,0.08); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: rgba(26,63,229,0.2);
+    line-height: 1; margin-bottom: 24px;
+  }
+  .step-title {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 16px;
+  }
+  .step-items { list-style: none; }
+  .step-items li {
+    font-size: 12px; opacity: 0.5; line-height: 1.6; padding: 4px 0;
+  }
+  .step-arrow {
+    position: absolute; right: -13px; top: 50%;
+    transform: translateY(-50%);
+    width: 24px; height: 24px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1; font-size: 10px;
+  }
+  .step:last-child .step-arrow { display: none; }
+
+  /* RESULTADOS */
+  .results-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px;
+  }
+  .result-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 52px 44px;
+    transition: background 0.3s;
+  }
+  .result-card:hover { background: rgba(26,63,229,0.08); }
+  .result-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6vw, 80px);
+    color: var(--blue); line-height: 1; margin-bottom: 12px;
+  }
+  .result-label { font-size: 12px; opacity: 0.5; letter-spacing: 0.1em; text-transform: uppercase; }
+  .result-desc { font-size: 13px; opacity: 0.4; margin-top: 8px; line-height: 1.5; }
+
+  /* AUDIOVISUAL */
+  .av-section {}
+  .clients-marquee {
+    overflow: hidden; margin: 60px -60px 0; padding: 30px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.015);
+  }
+  .marquee-track {
+    display: flex; gap: 80px; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 0.15em;
+    opacity: 0.25;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .marquee-item::after { content: '×'; color: var(--blue); opacity: 0.6; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .av-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    margin-top: 60px;
+  }
+  .av-card {
+    aspect-ratio: 1;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.07);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; padding: 32px;
+    text-decoration: none; color: var(--cream);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .av-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--blue);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.12;
+  }
+  .av-card:hover::before { transform: scaleY(1); }
+  .av-card:hover { border-color: rgba(26,63,229,0.5); }
+  .av-logo {
+    width: 80px; height: 80px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.5);
+    transition: filter 0.3s;
+    border-radius: 12px;
+  }
+  .av-card:hover .av-logo { filter: grayscale(0) brightness(1); }
+  .av-name {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    text-align: center; opacity: 0.5;
+    transition: opacity 0.3s;
+    line-height: 1.4;
+  }
+  .av-card:hover .av-name { opacity: 1; }
+  .av-arrow {
+    position: absolute; bottom: 20px; right: 20px;
+    font-size: 16px; color: var(--blue); opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .av-card:hover .av-arrow { opacity: 1; transform: translate(2px, -2px); }
+
+  /* CONTACTO */
+  .contact-section {
+    min-height: 80vh; display: flex; flex-direction: column; justify-content: flex-end;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(26,63,229,0.1) 0%, transparent 60%),
+      var(--black);
+    position: relative;
+  }
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 160px);
+    line-height: 0.9;
+    margin-bottom: 80px;
+  }
+  .contact-big .outline {
+    -webkit-text-stroke: 1px rgba(242,237,228,0.3);
+    color: transparent;
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 60px; gap: 60px;
+  }
+  .contact-item-label {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 12px;
+  }
+  .contact-item-value {
+    font-size: 16px; font-weight: 400;
+    text-decoration: none; color: var(--cream);
+    transition: color 0.2s;
+  }
+  a.contact-item-value:hover { color: var(--blue); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: 0.12em; color: var(--cream);
+    opacity: 0.4;
+  }
+  .footer-copy { font-size: 11px; opacity: 0.25; letter-spacing: 0.08em; }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 20px 28px; }
+    section { padding: 80px 28px; }
+    .divider { margin: 0 28px; }
+    .hero { padding: 0 28px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .skills-grid { grid-template-columns: repeat(2,1fr); }
+    .project-card { grid-template-columns: 1fr; }
+    .project-visual { min-height: 300px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .av-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-corner { display: none; }
+    .clients-marquee { margin: 60px -28px 0; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">JOTA<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#publicidad">Publicidad</a></li>
+    <li><a href="#audiovisual">Audiovisual</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Jota logo triangles SVG -->
+  <div class="hero-corner">
+    <svg class="tri" viewBox="0 0 44 44" fill="none">
+      <polygon points="0,0 44,0 0,44" fill="#1A3FE5"/>
+    </svg>
+    <svg class="tri" viewBox="0 0 44 44" fill="none">
+      <polygon points="44,0 44,44 0,0" fill="#1A3FE5" opacity="0.5"/>
+    </svg>
+    <svg class="tri" viewBox="0 0 44 44" fill="none">
+      <polygon points="0,0 44,44 0,44" fill="#1A3FE5" opacity="0.5"/>
+    </svg>
+    <svg class="tri" viewBox="0 0 44 44" fill="none">
+      <polygon points="44,0 44,44 0,44" fill="#1A3FE5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Agencia de Marketing & Contenido</div>
+    <h1 class="hero-title">
+      JOTA<br><span class="outline">AGENCIA</span>
+    </h1>
+    <p class="hero-subtitle">
+      Más de cinco años potenciando marcas con estrategia, creatividad y resultados reales. 
+      Fotografía, video, diseño y gestión de redes en un solo equipo.
+    </p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <a href="#proyectos" class="btn">Ver proyectos →</a>
+      <a href="#contacto" class="btn btn-outline">Trabajemos juntos</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOBRE NOSOTROS -->
+<section id="nosotros">
+  <div class="section-label">Sobre nosotros</div>
+  <div class="about-grid">
+    <div class="fade-in">
+      <h2 class="section-title">QUIÉNES<br>SOMOS</h2>
+      <p style="font-size:15px; line-height:1.75; opacity:0.65; max-width:480px;">
+        Somos una agencia creativa especializada en marketing digital, fotografía, video y diseño. 
+        Nuestro equipo de profesionales ofrece soluciones integrales y de alta calidad, 
+        diseñando estrategias que impactan de manera efectiva en la audiencia de cada cliente.
+      </p>
+      <br><br>
+      <a href="#contacto" class="btn" style="margin-top:8px;">Trabajemos juntos →</a>
+    </div>
+    <div class="about-pillars fade-in">
+      <div class="pillar">
+        <span class="pillar-num">01</span>
+        <p class="pillar-text"><strong style="color:var(--cream); font-weight:500;">Colaborativos.</strong> Trabajamos en equipo para que cada proyecto se desarrolle de manera fluida y eficiente.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02</span>
+        <p class="pillar-text"><strong style="color:var(--cream); font-weight:500;">En evolución constante.</strong> Exploramos nuevas ideas y tendencias para potenciar la presencia digital de cada marca.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03</span>
+        <p class="pillar-text"><strong style="color:var(--cream); font-weight:500;">Orientados a resultados.</strong> No solo creamos contenido visualmente atractivo, diseñamos estrategias que generan impacto real.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04</span>
+        <p class="pillar-text"><strong style="color:var(--cream); font-weight:500;">Presencia sólida.</strong> Nos esforzamos en ofrecer un gran valor en cada proyecto, asegurando que cada marca sea memorable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="skills-section">
+  <div class="section-label">Habilidades</div>
+  <h2 class="section-title fade-in">LO QUE<br>HACEMOS</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-item">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Dominio de Redes Sociales</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Gestión de la Comunidad</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Creación de Contenido</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📣</div>
+      <div class="skill-name">Publicidad</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">Edición de Video</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🖊️</div>
+      <div class="skill-name">Redacción</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🔁</div>
+      <div class="skill-name">Adaptabilidad</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Pensamiento Estratégico</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-label">Proyectos</div>
+  <h2 class="section-title fade-in">NUESTRO<br>TRABAJO</h2>
+
+  <!-- Proyecto 01 -->
+  <div class="project-card fade-in">
+    <div class="project-info">
+      <div>
+        <div class="project-num">PROYECTO 01</div>
+        <h3 class="project-name">ESCUELA DE SUBOFICIALES DEL EJÉRCITO<br>"SARGENTO CABRAL"</h3>
+        <div class="project-category">Redes Sociales · Community Management</div>
+        <p class="project-desc">Representamos la marca en redes sociales, implementando estrategias creativas para aumentar su presencia y relevancia online.</p>
+      </div>
+      <ul class="project-functions">
+        <li>Estrategias de contenido alineadas con los objetivos de la marca</li>
+        <li>Contenido visual atractivo y coherente</li>
+        <li>Gestión de la interacción con la comunidad en línea</li>
+        <li>Monitoreo y gestión de redes sociales</li>
+        <li>Análisis de métricas para optimizar campañas</li>
+      </ul>
+    </div>
+    <div class="project-visual">
+      <!-- Instagram profile mockup -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:40px; width:100%;">
+        <div class="mock-screen" style="width:85%; max-width:300px;">
+          <div class="mock-bar">
+            <div class="mock-dot" style="background:#ff5f57;"></div>
+            <div class="mock-dot" style="background:#febc2e;"></div>
+            <div class="mock-dot" style="background:#28c840;"></div>
+          </div>
+          <div class="mock-content">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+              <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#4CAF50,#8BC34A); display:flex; align-items:center; justify-content:center; font-size:18px;">🎖️</div>
+              <div>
+                <div style="font-size:12px; font-weight:500; color:var(--cream);">escueladesuboficiales.esesc</div>
+                <div style="font-size:10px; opacity:0.4; margin-top:2px;">✔ Verificado</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; gap:8px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:13px; font-weight:500; color:var(--cream);">1.798</div>
+                <div style="font-size:9px; opacity:0.4;">publicaciones</div>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:500; color:var(--cream);">87.6K</div>
+                <div style="font-size:9px; opacity:0.4;">seguidores</div>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:500; color:var(--cream);">43</div>
+                <div style="font-size:9px; opacity:0.4;">seguidos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background: linear-gradient(135deg, #1a1a1a, #222); border:2px solid #FFD700; padding:20px 28px; text-align:center; font-family:'Bebas Neue',sans-serif; max-width:280px; width:85%;">
+          <div style="font-size:13px; color:#FFD700; letter-spacing:0.1em; margin-bottom:4px;">SE EXTIENDE</div>
+          <div style="font-size:26px; color:var(--cream);">EL CIERRE DE INSCRIPCIÓN</div>
+          <div style="background:var(--blue); padding:8px 16px; margin:10px 0; font-size:11px; color:white; letter-spacing:0.12em;">CICLO LECTIVO 2025</div>
+          <div style="font-size:22px; color:#FFD700;">HASTA EL 16 DE OCTUBRE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proyecto 02 -->
+  <div class="project-card fade-in">
+    <div class="project-visual" style="order:1;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:40px; width:100%;">
+        <div style="background: #2D00FF; padding: 28px 40px; text-align:center; width:85%; max-width:300px; border-radius:4px;">
+          <div style="font-family:'DM Sans',sans-serif; font-size:24px; font-weight:300; color:white; letter-spacing:0.04em;">elliot store</div>
+          <div style="color:#39FF14; font-size:28px; margin-top:4px;">✱</div>
+        </div>
+        <div style="background:#2D00FF; padding:20px 24px; width:85%; max-width:300px; border-radius:4px;">
+          <div style="font-size:11px; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">elliot store</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:white; line-height:1.1; margin-bottom:4px;">elegí tu nuevo<br>IPHONE</div>
+          <div style="background:#39FF14; color:#000; font-size:9px; padding:4px 10px; display:inline-block; font-weight:600; letter-spacing:0.08em; margin-bottom:10px;">¿CUÁL EQUIPO VA MÁS PARA VOS?</div>
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <div style="width:50px; height:90px; background:linear-gradient(135deg,#3a3,#4b4); border-radius:8px; opacity:0.8;"></div>
+            <div style="width:50px; height:90px; background:linear-gradient(135deg,#557,#889); border-radius:8px; opacity:0.8;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-info" style="order:2; border-right:none; border-left:1px solid rgba(255,255,255,0.08);">
+      <div>
+        <div class="project-num">PROYECTO 02</div>
+        <h3 class="project-name">ELIOT STORE</h3>
+        <div class="project-category">Identidad de Marca · Diseño · Redes Sociales</div>
+        <p class="project-desc">Creamos estrategias creativas para destacar la autenticidad de la marca, diseñando flyers, posts y contenido audiovisual impactante.</p>
+      </div>
+      <ul class="project-functions">
+        <li>Identidad de marca: presencia visual sólida y coherente</li>
+        <li>Diseño de posteos e historias para redes sociales</li>
+        <li>Asesoramiento estratégico en redes sociales</li>
+        <li>Catálogo de WhatsApp para ventas directas</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Proyecto 03 -->
+  <div class="project-card fade-in">
+    <div class="project-info">
+      <div>
+        <div class="project-num">PROYECTO 03</div>
+        <h3 class="project-name">ESTUDIO TAGLIONI</h3>
+        <div class="project-category">Escuela de Danzas · Community Management</div>
+        <p class="project-desc">Representamos la marca en redes sociales, implementando estrategias creativas para aumentar su presencia y relevancia online. 1.762 seguidores orgánicos.</p>
+      </div>
+      <ul class="project-functions">
+        <li>Planificación, publicación y monitoreo de contenido</li>
+        <li>Planes para aumentar visibilidad y engagement</li>
+        <li>Evaluación del rendimiento y optimización</li>
+        <li>Edición del material audiovisual</li>
+        <li>Asistencia de mensajes y comentarios</li>
+      </ul>
+    </div>
+    <div class="project-visual">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:40px; width:100%;">
+        <div class="mock-screen" style="width:85%; max-width:300px;">
+          <div class="mock-bar">
+            <div class="mock-dot" style="background:#ff5f57;"></div>
+            <div class="mock-dot" style="background:#febc2e;"></div>
+            <div class="mock-dot" style="background:#28c840;"></div>
+          </div>
+          <div class="mock-content">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+              <div style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, #F2EDE4, #c8bfaf); display:flex; align-items:center; justify-content:center; font-size:20px;">🩰</div>
+              <div>
+                <div style="font-size:12px; font-weight:500; color:var(--cream);">estudiotaglioni</div>
+                <div style="font-size:10px; opacity:0.4;">Escuela de Danzas</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; gap:8px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.08);">
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">949</div><div style="font-size:9px; opacity:0.4;">publicaciones</div></div>
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">1.762</div><div style="font-size:9px; opacity:0.4;">seguidores</div></div>
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">457</div><div style="font-size:9px; opacity:0.4;">seguidos</div></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; margin-top:12px;">
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#333,#555); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:16px;">🎶</div>
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#442,#553); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:16px;">💃</div>
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#334,#446); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:16px;">🎭</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--cream); color:#111; padding:20px 28px; text-align:center; width:85%; max-width:300px;">
+          <div style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; opacity:0.5; margin-bottom:4px;">Escuela de Danzas</div>
+          <div style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:300; color:#111; letter-spacing:0.04em;">Estudio<br>Taglioni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proyecto 04 -->
+  <div class="project-card fade-in">
+    <div class="project-visual" style="order:1;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:40px; width:100%;">
+        <div class="mock-screen" style="width:85%; max-width:300px;">
+          <div class="mock-bar">
+            <div class="mock-dot" style="background:#ff5f57;"></div>
+            <div class="mock-dot" style="background:#febc2e;"></div>
+            <div class="mock-dot" style="background:#28c840;"></div>
+          </div>
+          <div class="mock-content">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+              <div style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, #eee8df, #d4c9bb); display:flex; align-items:center; justify-content:center; font-size:20px;">📷</div>
+              <div>
+                <div style="font-size:12px; font-weight:500; color:var(--cream);">juana.fotografia</div>
+                <div style="font-size:10px; opacity:0.4;">San Miguel, Buenos Aires</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; gap:8px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.08);">
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">293</div><div style="font-size:9px; opacity:0.4;">publicaciones</div></div>
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">1.120</div><div style="font-size:9px; opacity:0.4;">seguidores</div></div>
+              <div><div style="font-size:13px; font-weight:500; color:var(--cream);">703</div><div style="font-size:9px; opacity:0.4;">seguidos</div></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; margin-top:12px;">
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#d4c,#f9f0e8); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:14px;">👶</div>
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#f9f0e8,#eed); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:14px;">🤱</div>
+              <div style="aspect-ratio:1; background:linear-gradient(135deg,#ede,#f5ebe0); border-radius:2px; display:flex;align-items:center;justify-content:center; font-size:14px;">👨‍👩‍👧</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--cream); padding:24px 36px; text-align:center; width:85%; max-width:300px;">
+          <div style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:300; color:#c4968a; letter-spacing:0.12em; text-transform:uppercase; line-height:1.2;">JUANA<br>FOTOGRAFÍA</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-info" style="order:2; border-right:none; border-left:1px solid rgba(255,255,255,0.08);">
+      <div>
+        <div class="project-num">PROYECTO 04</div>
+        <h3 class="project-name">JUANA FOTOGRAFÍA</h3>
+        <div class="project-category">Estudio Fotográfico · Gestión Digital</div>
+        <p class="project-desc">Representamos la marca en redes sociales, implementando estrategias creativas para aumentar su presencia y relevancia online.</p>
+      </div>
+      <ul class="project-functions">
+        <li>Planificación, publicación y monitoreo de contenido</li>
+        <li>Desarrollo de planes para aumentar visibilidad y engagement</li>
+        <li>Evaluación del rendimiento y optimización de estrategias</li>
+        <li>Edición del material fotográfico y audiovisual</li>
+        <li>Análisis de métricas para optimizar campañas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PUBLICIDAD -->
+<section id="publicidad" class="adv-section">
+  <div class="section-label">Publicidad</div>
+  <h2 class="section-title fade-in">CAMPAÑAS DE<br><span style="-webkit-text-stroke:1px var(--cream); color:transparent;">ALTO IMPACTO</span></h2>
+  <p style="max-width:600px; font-size:15px; line-height:1.75; opacity:0.6; margin-bottom:0;" class="fade-in">
+    En Jota Agencia entendemos la publicidad como una herramienta estratégica para conectar marcas con personas. 
+    Creamos campañas diseñadas para atraer, emocionar y convertir.
+  </p>
+
+  <div class="process-steps fade-in">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnóstico</div>
+      <ul class="step-items">
+        <li>Reunión con el cliente</li>
+        <li>Análisis del negocio y público objetivo</li>
+        <li>Revisión de canales actuales</li>
+      </ul>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Estrategia</div>
+      <ul class="step-items">
+        <li>Definición de objetivos</li>
+        <li>Creación del mensaje clave</li>
+        <li>Elección de canales (IG, FB)</li>
+      </ul>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Producción</div>
+      <ul class="step-items">
+        <li>Ideas creativas</li>
+        <li>Grabación de video</li>
+        <li>Diseño gráfico</li>
+      </ul>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Publicación</div>
+      <ul class="step-items">
+        <li>Configuración de campaña</li>
+        <li>Segmentación de audiencia</li>
+      </ul>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-title">Optimización</div>
+      <ul class="step-items">
+        <li>Análisis de resultados</li>
+        <li>Ajustes de campaña</li>
+        <li>Informe mensual</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div class="section-label" style="margin-top:80px; margin-bottom:0;">Resultados reales</div>
+  <div class="results-grid fade-in">
+    <div class="result-card">
+      <div class="result-num">39.578</div>
+      <div class="result-label">Alcance total</div>
+      <div class="result-desc">Personas impactadas en una sola campaña</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">405</div>
+      <div class="result-label">Conversaciones iniciadas</div>
+      <div class="result-desc">Mensajes directos generados en 10 días</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">19.785</div>
+      <div class="result-label">Interacciones</div>
+      <div class="result-desc">Con las publicaciones de la campaña</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUDIOVISUAL -->
+<section id="audiovisual" class="av-section">
+  <div class="section-label">Contenido Audiovisual</div>
+  <h2 class="section-title fade-in">MARCAS QUE<br>CONFIARON EN NOSOTROS</h2>
+
+  <!-- Marquee -->
+  <div class="clients-marquee">
+    <div class="marquee-track">
+      <div class="marquee-item">TECHO</div>
+      <div class="marquee-item">CAECOPAZ — NACIONES UNIDAS</div>
+      <div class="marquee-item">JANO'S</div>
+      <div class="marquee-item">EXPO CAFIRA</div>
+      <div class="marquee-item">DJP EVENTOS</div>
+      <div class="marquee-item">OBUKA FITNESS CLUB</div>
+      <div class="marquee-item">PALACIO SANS SOUCI</div>
+      <div class="marquee-item">BIOTENTICA CENTRO HOLÍSTICO</div>
+      <!-- repeat for smooth loop -->
+      <div class="marquee-item">TECHO</div>
+      <div class="marquee-item">CAECOPAZ — NACIONES UNIDAS</div>
+      <div class="marquee-item">JANO'S</div>
+      <div class="marquee-item">EXPO CAFIRA</div>
+      <div class="marquee-item">DJP EVENTOS</div>
+      <div class="marquee-item">OBUKA FITNESS CLUB</div>
+      <div class="marquee-item">PALACIO SANS SOUCI</div>
+      <div class="marquee-item">BIOTENTICA CENTRO HOLÍSTICO</div>
+    </div>
+  </div>
+
+  <div class="av-grid fade-in">
+    <a href="https://www.instagram.com/techo.ar/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#007AC3; border-radius:14px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:22px; color:white; transition:transform 0.3s; letter-spacing:0.04em;">TECHO</div>
+      <div class="av-name">Spot Techo</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/caecopaz/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#009EDB; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:36px; transition:transform 0.3s;">🌐</div>
+      <div class="av-name">CAECOPAZ<br>Naciones Unidas</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/janosoficial/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#f5f0ea; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; font-size:18px; font-weight:300; color:#7B5E7B; letter-spacing:0.04em; transition:transform 0.3s;">JANO'S</div>
+      <div class="av-name">Jano's</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/expocafira/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#111; border:1px solid rgba(255,255,255,0.15); border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:15px; color:white; letter-spacing:0.08em; text-align:center; line-height:1.3; transition:transform 0.3s;">EXPO<br>CAFIRA</div>
+      <div class="av-name">Expo Cafira</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/djp.eventos/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#222; border-radius:10px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:20px; color:white; letter-spacing:0.06em; transition:transform 0.3s;">DJP<br><span style="font-size:11px; opacity:0.6;">EVENTOS</span></div>
+      <div class="av-name">DJP Eventos</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/obukafitness/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#0a0a0a; border:1px solid #39FF14; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; transition:transform 0.3s;">🐾</div>
+      <div class="av-name">Obuka<br>Fitness Club</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/palaciosanssouci/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#9e9080; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; transition:transform 0.3s;">🏛️</div>
+      <div class="av-name">Palacio<br>Sans Souci</div>
+      <div class="av-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/biotenticanaturaleza/" target="_blank" class="av-card">
+      <div style="width:80px; height:80px; background:#f5f0e8; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; transition:transform 0.3s;">🌿</div>
+      <div class="av-name">Biotentica<br>Centro Holístico</div>
+      <div class="av-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact-section">
+  <div class="section-label">Contacto</div>
+  <h2 class="contact-big fade-in">
+    ¡QUEREMOS<br><span class="outline">TRABAJAR</span><br>CON VOS!
+  </h2>
+  <div class="contact-grid fade-in">
+    <div>
+      <div class="contact-item-label">Teléfono</div>
+      <a href="https://wa.me/5491139170557" target="_blank" class="contact-item-value">11 - 39170557</a>
+    </div>
+    <div>
+      <div class="contact-item-label">Correo electrónico</div>
+      <a href="mailto:jota.creadores@gmail.com" class="contact-item-value">jota.creadores@gmail.com</a>
+    </div>
+    <div>
+      <div class="contact-item-label">Redes sociales</div>
+      <a href="https://www.instagram.com/jotaagencia_/" target="_blank" class="contact-item-value">@jotaagencia_</a>
+    </div>
+  </div>
+  <div style="margin-top:60px; display:flex; gap:16px; flex-wrap:wrap;">
+    <a href="https://wa.me/5491139170557" target="_blank" class="btn">WhatsApp →</a>
+    <a href="https://www.instagram.com/jotaagencia_/" target="_blank" class="btn btn-outline">Instagram</a>
+    <a href="mailto:jota.creadores@gmail.com" class="btn btn-outline">Email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JOTA AGENCIA</div>
+  <div class="footer-copy">© 2025 Jota Agencia — Todos los derechos reservados</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .skill-item, .av-card, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('hover');
+      ring.classList.add('hover');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('hover');
+      ring.classList.remove('hover');
+    });
+  });
+
+  // SCROLL ANIMATIONS
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // HERO title animation on load
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) {
+    heroContent.style.opacity = '0';
+    heroContent.style.transform = 'translateY(40px)';
+    heroContent.style.transition = 'opacity 1s ease 0.2s, transform 1s ease 0.2s';
+    setTimeout(() => {
+      heroContent.style.opacity = '1';
+      heroContent.style.transform = 'translateY(0)';
+    }, 100);
+  }
+</script>
+</body>
+</html>
